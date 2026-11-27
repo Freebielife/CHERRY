@@ -27,8 +27,8 @@
   }
   function createSnapshotLoader({getSnapshot,applySnapshot,onState,fetchImpl=globalThis.fetch,timeoutMs=20000,retryDelayMs=1500}){
     const sources=[
-      {url:'https://raw.githubusercontent.com/Freebielife/Ludoman/main/data/snapshot.json'},
-      {url:'https://api.github.com/repos/Freebielife/Ludoman/contents/data/snapshot.json?ref=main',headers:{Accept:'application/vnd.github.raw+json'}}
+      {url:'https://raw.githubusercontent.com/Freebielife/CHERRY/main/data/snapshot.json'},
+      {url:'https://api.github.com/repos/Freebielife/CHERRY/contents/data/snapshot.json?ref=main',headers:{Accept:'application/vnd.github.raw+json'}}
     ];
     let pending=null;
     async function request(source){

@@ -1,4 +1,4 @@
-"""Build a static LUDOMAN snapshot. Each source keeps its last good result on failure."""
+"""Build a static CHERRY snapshot. Each source keeps its last good result on failure."""
 import json
 import sys
 import time
@@ -39,7 +39,7 @@ def seller_ranks(section):
         totals = defaultdict(Decimal)
         for row in rows:
             if row["kind"] == "sell" and end - days * 86400 < row["time"] <= end:
-                totals[row["wallet"]] += Decimal(row["ludoman"])
+                totals[row["wallet"]] += Decimal(row["tokenAmount"])
         ordered = sorted(totals, key=lambda wallet: (-totals[wallet], wallet))
         previous[str(days)] = {wallet: rank for rank, wallet in enumerate(ordered[:20], 1)}
     return previous
@@ -50,7 +50,7 @@ def refresh():
     snapshot = json.loads(DATA.read_text()) if DATA.exists() else {"schema": 1, "token": assets.MASTER}
     errors = []
     project_updated = False
-    for key, read in (("pools", pools.collect), ("vesting", observatory.vesting), ("staking", observatory.staking)):
+    for key, read in (("pools", pools.collect),):
         if now - snapshot.get(key, {}).get("asOf", 0) >= PROJECT_DATA_INTERVAL:
             try:
                 snapshot[key] = read(now)

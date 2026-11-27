@@ -146,7 +146,7 @@ html{scroll-padding-top:98px}
 .row .walletAddress.neutral{color:#51615c}
 .walletRole{font-size:11px;font-weight:600}
 :is(.row,.walletResult) .domainBadge{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:0;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere;max-width:100%;display:inline-block}
-.domainBadge.digits{color:#482e00;background:linear-gradient(110deg,#ffcc00 12%,#ffe173 34%,#fff9c0 46%,#ffd700 57%,#efb000 84%);background-size:220% 100%;border:1px solid #a37b00;animation:ludomanGold 4s ease-in-out infinite alternate}
+.domainBadge.digits{color:#482e00;background:linear-gradient(110deg,#ffcc00 12%,#ffe173 34%,#fff9c0 46%,#ffd700 57%,#efb000 84%);background-size:220% 100%;border:1px solid #a37b00;animation:projectGold 4s ease-in-out infinite alternate}
 details.domainDetails{display:inline-block;border:0;padding:0;font-size:12px;font-weight:500;width:100%}
 details.domainDetails summary{color:var(--muted);font-size:11px}
 #rank .position{vertical-align:top}
@@ -154,7 +154,7 @@ details.domainDetails summary{color:var(--muted);font-size:11px}
 .onlyBadges input{width:16px;height:16px;accent-color:var(--link)}
 
 
-@keyframes ludomanGold{from{background-position:0% 50%}
+@keyframes projectGold{from{background-position:0% 50%}
 to{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.domainBadge.digits{animation:none}}
 footer>span{color:#f5f8ff}
@@ -227,13 +227,13 @@ footer{background:#090c10;border-top:1px solid #405362;padding:14px 18px;margin-
 @media(max-width:500px){.graph .price{font-size:34px}.capHeadline{gap:8px}.graph .graphTop{gap:15px}.graph .tabs{width:100%;justify-content:space-between}.graph .tabs button{padding:8px 6px;font-size:12px}.graph #plot svg{height:240px}.graph #plot{min-height:240px}.graph #readout{font-size:12px}.capMethod{font-size:11px}}
 @media(max-width:360px){.graph .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.graph .tabs button{width:100%}}
 
-:root{--blue:#75ccff;--ludoman-art:url("__LUDOMAN_ART__");--night:#070d21}
+:root{--blue:#75ccff;--project-art:url("__PROJECT_ART__");--night:#070d21}
 body{background:radial-gradient(ellipse at 78% 0%,#24347b 0%,#111c49 28%,transparent 55%),#070d21}
 header{background:#0a1129f5;border-color:#324576}
-.brandMark{width:36px;height:36px;border-radius:50%;background:var(--ludoman-art) center/cover}
+.brandMark{width:36px;height:36px;border-radius:50%;background:var(--project-art) center/cover}
 .hero{min-height:268px;border-color:#435b9c;background:radial-gradient(ellipse at 78% 50%,#2b4696 0%,#182860 34%,transparent 68%),linear-gradient(112deg,#0d1639,#111c49)}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#7eaeff 1px,transparent 1.5px),radial-gradient(circle,#eff7ff 1px,transparent 1.5px);background-size:43px 53px,83px 71px;background-position:0 0,26px 32px;opacity:.24;pointer-events:none}
-.heroArt{width:40%;height:100%;background:var(--ludoman-art) center / auto 88% no-repeat;filter:drop-shadow(0 0 20px #60b5ff60);border-radius:50%}
+.heroArt{width:40%;height:100%;background:var(--project-art) center / auto 88% no-repeat;filter:drop-shadow(0 0 20px #60b5ff60);border-radius:50%}
 .hero h1 em{color:#89ceff}
 .graph{background:linear-gradient(180deg,#101936,#151f43);border-color:#394b80}
 .summary{background:linear-gradient(180deg,#182649,#202d55);border-color:#435480}
@@ -313,7 +313,7 @@ html[lang="en"] #pools [lang="en"]{display:inline}
  .opToggle[aria-expanded="true"] span{transform:rotate(225deg)}
 }
 
-body{background:linear-gradient(#070b16bb,#070b16cf),url("__OBSERVATORY_BG__") center top/cover fixed,#070b16}
+body{background:linear-gradient(#070b16bb,#070b16cf),url("__PROJECT_BG__") center top/cover fixed,#070b16}
 .supplyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .supplyGrid a{display:grid;gap:4px;padding:12px;border:1px solid #39475b;border-radius:10px;background:#1c2636;text-decoration:none;min-width:0}
 .supplyGrid a:hover{border-color:#7db5e6}

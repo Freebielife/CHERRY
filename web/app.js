@@ -1,5 +1,5 @@
 "use strict";
-const MASTER="EQDbKihXMZuNfl7m7VcNrHIyYYYgCFPhccIqNN_ocNn-PBCb";
+const MASTER="EQBKRSNRkeP1-2jcg5T_f__0s5Hj-vrbfNLMQy8dnZs7xd_p";
 const texts = {
   "ru": {
     "navLiquidity":"🔁 Торговые пулы","navSupply":"❄️ Заморозка и 🔒 стейкинг","filterButton":"Фильтр", "filterByBadges":"Метки кошельков", "filterReset":"Сбросить",
@@ -8,7 +8,7 @@ const texts = {
     "volumeTitle": "Объём сделок",
     "volumeEmpty": "За этот период сделки не найдены",
     "largeTrades": "Крупные сделки",
-    "minimumSize": "От, GRAM",
+    "minimumSize": "От, TON",
     "walletSearch": "Поиск кошелька",
     "walletPlaceholder": "Адрес кошелька или .ton-домен",
     "walletFind": "Найти",
@@ -25,25 +25,23 @@ const texts = {
     "rankLost": "Снижение на",
     "badgeLegend": "О метках",
     "noLargeTrades": "Сделок по этим условиям нет.",
-    "badgeStaking": "От 500 000 LUDOMAN в JVault, включая заявки на вывод.",
-    "badgeAuthor": "Любая NFT из авторской коллекции.",
-    "badgeVnuk": "Более 200 000 VNUK или NFT из коллекции VNUK.",
-    "badgeJoystick": "От 200 000 JSI или NFT из коллекции Joystick.",
-    "badgePhoenix": "От 200 000 PHX.",
-    "badgeBlue": "NFT из коллекции, указанной в ссылке на метке.",
+    "badgeStaking": "",
+    "badgeAuthor": "",
+    "badgeVnuk": "",
+    "badgeBlue": "",
     "badgeFragment": "Владелец NFT анонимного номера Fragment",
     "badgeOg": "Более пяти лет с первой активации кошелька.",
     "badgeBurn": "Сожжено от 1 000 токенов проекта, включая переводы на нулевой адрес.",
-    "badgeArni": "Более 50 000 ARNI.",
-    "badgeNapiwas": "От 1 000 000 NAPIWAS.",
+    "badgeArni": "",
+    "badgeNapiwas": "",
     "badgeDnsLinked": "Привязан в TON DNS",
     "badgeDigits": "Четырёхзначный .ton-домен в кошельке или подтверждённая привязка в TON DNS.",
-    "badgeSub": "Владение субдоменом .socool.ton.",
-    "blueCollection":"Открыть NFT-коллекцию","activated":"Активация","burnBadge":"Сожжено от 1 000 токенов","toZero":"На нулевой адрес","operationDetails":"Подробности операции","supplyTitle":"❄️ Заморозка и 🔒 стейкинг","supplyFrozen":"❄️ Заморожено","supplyFrozenHint":"Остатки в контрактах TonRaffles","supplyStaked":"🔒 Стейкинг","supplyStakedHint":"Позиции JVault, включая заявки на вывод","supplyUsdHint":"Оценка по последней доступной сделке и GRAM/USD",
-    "intro": "Сделки, держатели и сжигания $LUDOMAN в сети TON.",
+    "badgeSub": "",
+    "blueCollection":"","activated":"Активация","burnBadge":"Сожжено от 1 000 токенов","toZero":"На нулевой адрес","operationDetails":"Подробности операции","supplyTitle":"❄️ Заморозка и 🔒 стейкинг","supplyFrozen":"❄️ Заморожено","supplyFrozenHint":"","supplyStaked":"🔒 Стейкинг","supplyStakedHint":"","supplyUsdHint":"Оценка по последней доступной сделке и TON/USD",
+    "intro": "Сделки, держатели и сжигания $CHERRY в сети TON.",
     "swap": "Обмен на STON.fi",
-    "price": "📈 Капитализация LUDOMAN",
-    "summary": "📊 LUDOMAN за 24 часа",
+    "price": "📈 Капитализация CHERRY",
+    "summary": "📊 CHERRY за 24 часа",
     "activity": "🔄 Операции",
     "wallets": "🏆 Рейтинги",
     "buy": "Покупка",
@@ -51,7 +49,7 @@ const texts = {
     "burn": "Сжигание",
     "holders": "Держатели",
     "sellers": "Продавцы",
-    "services": "⚙️ Сервисы",
+    "services": "⚙️ Сервисы и контракты",
     "more": "Показать ещё",
     "less": "Свернуть",
     "copy": "Копировать адрес",
@@ -62,25 +60,25 @@ const texts = {
     "since": "История с",
     "updated": "Данные на",
     "none": "За период записей нет",
-    "sold": "Продано LUDOMAN",
-    "balance": "Баланс LUDOMAN",
+    "sold": "Продано CHERRY",
+    "balance": "Баланс CHERRY",
     "all": "Показать все",
     "delayed": "Обновление задерживается",
     "chart": "Оценка капитализации",
     "burnCount": "Сжигания",
-    "projectDirectory": "Сайт Ludoman",
+    "projectDirectory": "Сайт Hot Cherry",
     "navMarket": "📈 Рынок",
     "links": "🔗 Полезные ссылки",
     "exploreContract": "Контракт",
     "toMarket": "Открыть рынок",
     "up": "Наверх ↑",
-    "capMethod": "Цена сделки на STON.fi × текущее общее предложение LUDOMAN, включая заблокированные токены. USD — по историческому курсу GRAM/USD от CoinGecko.",
+    "capMethod": "Цена сделки на STON.fi × текущее общее предложение CHERRY, включая заблокированные токены. USD — по историческому курсу TON/USD от CoinGecko.",
     "capPartial": "Изменение по доступной истории",
     "capNoTrades": "Новых сделок за период нет · последний известный уровень",
     "capLow": "Минимум", "capHigh": "Максимум",
     "burnKey": "🔥 Сжигание",
     "pointHint": "Коснись графика или выбери точку стрелками ← →.",
-    "activityHint": "Прямые сделки LUDOMAN / GRAM на STON.fi и DeDust и подтверждённые сжигания.",
+    "activityHint": "Прямые сделки CHERRY / TON на STON.fi и DeDust и подтверждённые сжигания.",
     "filterAll": "Все",
     "buys": "Покупки",
     "sells": "Продажи",
@@ -92,10 +90,11 @@ const texts = {
     "events": "Операций",
     "openTx": "На gram.org",
     "allHolders": "Всего адресов",
-    "holderHint": "Крупнейшие остатки LUDOMAN и доля от общего предложения.",
-    "sellerHint": "Кошельки по сумме проданных LUDOMAN за выбранный период.",
+    "holderHint": "Крупнейшие остатки CHERRY и доля от общего предложения.",
+    "sellerHint": "Кошельки по сумме проданных CHERRY за выбранный период.",
     "projectResources": "Сообщество и рынок",
-    "contractLabel": "Контракт LUDOMAN",
+    "linksUnverified": "Официальные ссылки для этого мастер-контракта не подтверждены.",
+    "contractLabel": "Контракт CHERRY",
     "feedTime": "Сделки",
     "periodNames": [
       "1 час",
@@ -120,7 +119,7 @@ const texts = {
     "volumeTitle": "Trade volume",
     "volumeEmpty": "No trades found for this period",
     "largeTrades": "Large trades",
-    "minimumSize": "Minimum GRAM",
+    "minimumSize": "Minimum TON",
     "walletSearch": "Wallet search",
     "walletPlaceholder": "TON address or .ton domain",
     "walletFind": "Find",
@@ -137,25 +136,23 @@ const texts = {
     "rankLost": "Places lost:",
     "badgeLegend": "Badge guide",
     "noLargeTrades": "No trades match these filters.",
-    "badgeStaking": "At least 500,000 LUDOMAN in JVault, including pending withdrawals.",
-    "badgeAuthor": "An NFT from the author collection.",
-    "badgeVnuk": "Over 200,000 VNUK or an NFT from the VNUK collection.",
-    "badgeJoystick": "At least 200,000 JSI or an NFT from the Joystick collection.",
-    "badgePhoenix": "At least 200,000 PHX.",
-    "badgeBlue": "An NFT from the collection linked on the badge.",
+    "badgeStaking": "",
+    "badgeAuthor": "",
+    "badgeVnuk": "",
+    "badgeBlue": "",
     "badgeFragment": "Owns a Fragment anonymous number NFT",
     "badgeOg": "Over five years since the wallet was first activated.",
     "badgeBurn": "At least 1,000 project tokens burned, including transfers to the zero address.",
-    "badgeArni": "Over 50,000 ARNI.",
-    "badgeNapiwas": "At least 1,000,000 NAPIWAS.",
+    "badgeArni": "",
+    "badgeNapiwas": "",
     "badgeDnsLinked": "Linked in TON DNS",
     "badgeDigits": "A four-digit .ton domain owned by the wallet or verified as linked in TON DNS.",
-    "badgeSub": "Ownership of a .socool.ton subdomain.",
-    "blueCollection":"Open NFT collection","activated":"Activated","burnBadge":"Burned at least 1,000 tokens","toZero":"Transfer to zero address","operationDetails":"Transaction details","supplyTitle":"❄️ Frozen and 🔒 staking","supplyFrozen":"❄️ Frozen","supplyFrozenHint":"Balances in TonRaffles contracts","supplyStaked":"🔒 Staking","supplyStakedHint":"JVault positions, including pending withdrawals","supplyUsdHint":"Estimate from latest available trade and GRAM/USD",
-    "intro": "Trades, holders and $LUDOMAN burns on TON.",
+    "badgeSub": "",
+    "blueCollection":"","activated":"Activated","burnBadge":"Burned at least 1,000 tokens","toZero":"Transfer to zero address","operationDetails":"Transaction details","supplyTitle":"❄️ Frozen and 🔒 staking","supplyFrozen":"❄️ Frozen","supplyFrozenHint":"","supplyStaked":"🔒 Staking","supplyStakedHint":"","supplyUsdHint":"Estimate from latest available trade and TON/USD",
+    "intro": "Trades, holders and $CHERRY burns on TON.",
     "swap": "Swap on STON.fi",
-    "price": "📈 LUDOMAN market cap",
-    "summary": "📊 LUDOMAN in 24 hours",
+    "price": "📈 CHERRY market cap",
+    "summary": "📊 CHERRY in 24 hours",
     "activity": "🔄 Activity",
     "wallets": "🏆 Rankings",
     "buy": "Buy",
@@ -163,7 +160,7 @@ const texts = {
     "burn": "Burn",
     "holders": "Holders",
     "sellers": "Sellers",
-    "services": "⚙️ Services",
+    "services": "⚙️ Services & contracts",
     "more": "Show more",
     "less": "Collapse",
     "copy": "Copy address",
@@ -174,25 +171,25 @@ const texts = {
     "since": "History from",
     "updated": "Data as of",
     "none": "No records for this period",
-    "sold": "LUDOMAN sold",
-    "balance": "LUDOMAN balance",
+    "sold": "CHERRY sold",
+    "balance": "CHERRY balance",
     "all": "Show all",
     "delayed": "Update overdue",
     "chart": "Estimated market cap",
     "burnCount": "Burns",
-    "projectDirectory": "Ludoman website",
+    "projectDirectory": "Hot Cherry website",
     "navMarket": "📈 Market",
     "links": "🔗 Useful links",
     "exploreContract": "Contract",
     "toMarket": "Open market",
     "up": "Back to top ↑",
-    "capMethod": "STON.fi trade price × current total LUDOMAN supply, including locked tokens. USD uses historical GRAM/USD rates from CoinGecko.",
+    "capMethod": "STON.fi trade price × current total CHERRY supply, including locked tokens. USD uses historical TON/USD rates from CoinGecko.",
     "capPartial": "Change over available history",
     "capNoTrades": "No new trades in this period · last known level",
     "capLow": "Low", "capHigh": "High",
     "burnKey": "🔥 Burn",
     "pointHint": "Tap the chart or use the ← → arrow keys to inspect a trade.",
-    "activityHint": "Direct LUDOMAN / GRAM swaps on STON.fi and DeDust, plus confirmed burns.",
+    "activityHint": "Direct CHERRY / TON swaps on STON.fi and DeDust, plus confirmed burns.",
     "filterAll": "All",
     "buys": "Buys",
     "sells": "Sells",
@@ -204,10 +201,11 @@ const texts = {
     "events": "Transactions",
     "openTx": "View on gram.org",
     "allHolders": "Total addresses",
-    "holderHint": "Largest LUDOMAN balances and their share of the total supply.",
-    "sellerHint": "Wallets ranked by total LUDOMAN sold during the selected period.",
+    "holderHint": "Largest CHERRY balances and their share of the total supply.",
+    "sellerHint": "Wallets ranked by total CHERRY sold during the selected period.",
     "projectResources": "Community and market",
-    "contractLabel": "LUDOMAN contract",
+    "linksUnverified": "Official project links for this master contract have not been verified.",
+    "contractLabel": "CHERRY contract",
     "feedTime": "Trades",
     "periodNames": [
       "1 hour",
@@ -227,10 +225,11 @@ const texts = {
   }
 };
 let feedKind="all";
+texts.ru.projectChannel="Канал проекта";texts.en.projectChannel="Project channel";
 const $=id=>document.getElementById(id);
-let snapshot=JSON.parse($("snapshot").textContent), lang="ru", period=1, ranking="holders", sellerDays=1, expanded=false, currency="GRAM";
+let snapshot=JSON.parse($("snapshot").textContent), lang="ru", period=1, ranking="holders", sellerDays=1, expanded=false, currency="TON";
 let syncState={phase:"idle",checkedAt:0};
-try{lang=localStorage.getItem("ludoman-lang")==="en"?"en":"ru";currency=localStorage.getItem("ludoman-currency")==="USD"?"USD":"GRAM"}catch{}
+try{lang=localStorage.getItem("observatory-cherry-4a45235191e3-lang")==="en"?"en":"ru";currency=localStorage.getItem("observatory-cherry-4a45235191e3-currency")==="USD"?"USD":"TON"}catch{}
 const t=key=>texts[lang][key], day=86400, ranges=[3600,day,7*day,30*day,182*day,365*day];
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 function link(href,txt){const a=el("a",txt);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a}
@@ -291,20 +290,11 @@ function hasDomainBadge(wallet){
   return Boolean(linkedDomain(wallet)||numericDomains(wallet).names.length);
 }
 
+const customBadgeDefs=[];
 const fragmentCollection="0:0e41dc1dc3c9067ed24248580e12b3359818d83dee0304fabcf80845eafafdb2";
-const authorCollection="EQAhaFPX9zIBVYe_vfy3dudCkxJDjSoMjj59KndtHKcqo3iy";
-const projectBadgeDefs=[
-  ["author","author NFT",""],
-  ["staking","","https://jvault.xyz/staking/v2/stake/LUDOMAN"],
-  ["vnuk","VNUK","https://t.me/mRvnukICHlife"],
-  ["joystick","Joystick","https://t.me/joystickpro"],
-  ["phoenix","Phoenix","https://t.me/PHXPW"],
-  ["arni","ARNI","https://t.me/TonArnold"],
-  ["napiwas","NAPIWAS","https://t.me/NAPIWASofficial"],
-  ["blueNft","","https://getgems.io/collection/EQBmoucipH0QT_qpd361W-9zUlyFsSl1FD1GIY0AfXdpPQW8"]
-];
+
+
 function appendProjectBadges(wrapper,wallet,verifiedDomain,ownsFragment){
-  const data=snapshot.badges?.sources;
   const identity=snapshot.identity?.byWallet?.[wallet];
   const badges=el("span",undefined,"projectBadges");
   if(identity?.activated){
@@ -330,38 +320,22 @@ function appendProjectBadges(wrapper,wallet,verifiedDomain,ownsFragment){
   const domains=snapshot.domains?.byWallet?.[wallet];
   const digits=numericDomains(wallet,verifiedDomain);
   appendDomainBadge(wrapper,digits.names,"digits",domains?.digitsAt,digits.linked);
-  function match(key){
-    const source=data?.[key];
-    return source?.asOf>=Date.now()/1000-24*3600 && source.wallets?.[wallet];
-  }
-  for(const [key,label,url] of projectBadgeDefs){
-    const value=match(key)||((key==="vnuk"||key==="joystick")&&match(key+"Nft"));
-    if(!value)continue;
-    const target=key==="author"
-      ?"https://getgems.io/collection/"+authorCollection+"/"+explorerAddress(value,true)
-      :url;
-    const badge=link(target,"");
-    badge.className="projectBadge "+key;
-    if(key==="napiwas"){
-      const icon=el("span",undefined,"beerIcon");
-      icon.setAttribute("aria-hidden","true");
-      badge.append(icon);
-    }else if(key!=="author"){
-      const icon=$("badge-icon-"+key).content.firstElementChild.cloneNode();
-      badge.append(icon);
-    }
-    if(label)badge.append(el("span",label,"badgeLabel"));
-    if(key==="blueNft"){
-      badge.title=t("blueCollection");
-      badge.setAttribute("aria-label",badge.title);
-    }
-    if(key==="staking"){
-      badge.title=lang==="ru"?"JVault · от 500 000 LUDOMAN":"JVault · 500,000+ LUDOMAN";
-      badge.setAttribute("aria-label",badge.title);
-    }
+  for(const definition of customBadgeDefs){
+    const proof=snapshot.badges?.sources?.[definition.id];
+    if(!proof || proof.asOf<Date.now()/1000-24*3600 || !proof.wallets?.[wallet])continue;
+    const badge=definition.url?link(definition.url,""):el("span");
+    badge.className="projectBadge customBadge";
+    badge.style.setProperty("--badge-accent",definition.color||"#76bfff");
+    badge.title=(lang==="ru"?definition.description_ru:definition.description_en);
+    badge.setAttribute("aria-label",definition.label+" · "+badge.title);
+    const image=document.querySelector(
+      '#wallets .badgeLegend dt[data-project-badge="'+definition.id+'"] img');
+    if(image)badge.append(image.cloneNode(true));
+    else badge.append(el("span",definition.label.slice(0,2),"customBadgeSymbol"));
+    badge.append(el("span",definition.label,"badgeLabel"));
     badges.append(badge);
   }
-  if(burnTotals.get(wallet)>=1000n*10n**9n){
+  if((burnTotals?.get(wallet)||0n)>=1000n*10n**9n){
     const badge=el("span","🔥","projectBadge burner");
     badge.title=t("burnBadge");
     badge.setAttribute("aria-label",badge.title);
@@ -369,7 +343,6 @@ function appendProjectBadges(wrapper,wallet,verifiedDomain,ownsFragment){
   }
   if(badges.childElementCount)wrapper.append(badges);
 }
-
 function appendDomainBadge(badges,names,type,checked,linked){
   if(!names.length)return;
   const name=names[0];
@@ -389,6 +362,7 @@ function walletIdentity(raw,name,kind,{activity=false, holder=false, verifiedDom
   const identity=snapshot.identity?.byWallet?.[raw];
   const domain=linkedDomain(raw);
   const address=addr(raw,(holder&&identity?.role)||domain||name);
+  if(identity?.roleSource)address.title=(identity.serviceCategory||"service")+" · "+identity.roleSource;
   address.className="walletAddress "+(kind||"neutral");
   if(!activity&&holder&&kind){
     wrapper.append(el("span",wl(kind==="buy"?"activeBuy":"activeSell"),"walletRole "+kind));
@@ -398,7 +372,7 @@ function walletIdentity(raw,name,kind,{activity=false, holder=false, verifiedDom
   if(holder&&typeof identity?.role==="string"&&identity.role.trim()){
     wrapper.classList.add("serviceWallet");
     const service=el("span","⚙️","serviceGear");
-    service.title=(lang==="ru"?"Сервисный кошелёк · ":"Service wallet · ")+identity.role;
+    service.title=(lang==="ru"?"Сервисный кошелёк · ":"Service wallet · ")+(identity.role==="unclassified_contract" ? (lang==="ru" ? "Смарт-контракт · назначение неизвестно" : "Smart contract · purpose unverified") : identity.role);
     if(identity.roleSource==="https://github.com/tonkeeper/ton-assets/blob/main/accounts.json"){
       service.title+=(lang==="ru"?" · Метка Tonkeeper; открыть источник":" · Tonkeeper label; open source");
       const proof=el("a");
@@ -425,7 +399,7 @@ let burnTotals;
 function updateBurnTotals(){
   burnTotals=new Map();
   for(const row of burnRows()){
-    burnTotals.set(row.wallet,(burnTotals.get(row.wallet)||0n)+tokenUnits(row.ludoman));
+    burnTotals.set(row.wallet,(burnTotals.get(row.wallet)||0n)+tokenUnits(row.tokenAmount));
   }
 }
 function lastTradeByWallet(){
@@ -449,6 +423,15 @@ function capFormat(n,compact=false){
 function svg(tag,attrs){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n}
 function volumeBars(start,end,width,left,right){
  const main=$("tradeVolume");
+ if(!snapshot.trades){
+   $("volumeBuys").textContent=t("buys")+" · —";
+   $("volumeSells").textContent=t("sells")+" · —";
+   $("volumeEmpty").hidden=false;
+   $("volumeEmpty").textContent=t("no");
+   main.replaceChildren();
+   return;
+ }
+
  const rows=snapshot.trades?.rows||[];
  const bins=Array.from({length:30},()=>({buy:0,sell:0}));
  const step=(end-start)/bins.length;
@@ -461,8 +444,8 @@ function volumeBars(start,end,width,left,right){
    }
  }
  const totals=bins.reduce((sum,bin)=>({buy:sum.buy+bin.buy,sell:sum.sell+bin.sell}),{buy:0,sell:0});
- $("volumeBuys").textContent=t("buys")+" · "+format(totals.buy)+" GRAM";
- $("volumeSells").textContent=t("sells")+" · "+format(totals.sell)+" GRAM";
+ $("volumeBuys").textContent=t("buys")+" · "+format(totals.buy)+" TON";
+ $("volumeSells").textContent=t("sells")+" · "+format(totals.sell)+" TON";
  const peak=Math.max(...bins.map(bin=>bin.buy+bin.sell));
  $("volumeEmpty").hidden=peak>0;
  const plot=svg("svg",{viewBox:"0 0 "+width+" 58",preserveAspectRatio:"none",role:"img","aria-label":t("volumeTitle")});
@@ -473,7 +456,7 @@ function volumeBars(start,end,width,left,right){
      let floor=56;
      const bars=svg("g",{});
      const title=svg("title",{});
-     title.textContent=stamp(start+i*step)+" · "+t("buys")+" "+format(bin.buy)+" · "+t("sells")+" "+format(bin.sell)+" GRAM";
+     title.textContent=stamp(start+i*step)+" · "+t("buys")+" "+format(bin.buy)+" · "+t("sells")+" "+format(bin.sell)+" TON";
      bars.append(title);
      for(const kind of ["buy","sell"]){
        if(!bin[kind])continue;
@@ -525,8 +508,8 @@ function renderLookup(){
  const title=el("h3");
  title.append(walletIdentity(wallet,name||holder?.name,undefined,{holder:true,verifiedDomain:name,ownsFragment}));
  target.append(title);
- const value=balance??holder?.ludoman;
- const holding=el("p",value==null?t("walletBalanceUnknown"):t("walletBalance")+": "+format(value,4)+" LUDOMAN");
+ const value=balance??holder?.tokenAmount;
+ const holding=el("p",value==null?t("walletBalanceUnknown"):t("walletBalance")+": "+format(value,4)+" CHERRY");
  if(balance==null&&holder)holding.append(" · "+stamp(snapshot.holders.asOf));
  target.append(holding);
  if(rank>=0){
@@ -541,7 +524,7 @@ function renderLookup(){
  const entries=el("ul");
  for(const row of recent){
    const item=el("li");
-   item.append(el("span",t(row.kind)+" · "+format(row.ludoman,4)+" LUDOMAN")," · ",tx(row));
+   item.append(el("span",t(row.kind)+" · "+format(row.tokenAmount,4)+" CHERRY")," · ",tx(row));
    entries.append(item);
  }
  target.append(entries);
@@ -673,14 +656,14 @@ function chart(){
    });
  }else{const label=svg('text',{x:left,y:100});label.textContent=t('no');box.append(label)}
  for(const r of burnRows().filter(r=>r.time>=start&&r.time<=end)){
-   const g=svg('a',{href:'https://gram.org/tx/'+r.tx,class:'marker','aria-label':t('burn')+' '+format(r.ludoman)+' LUDOMAN'});
+   const g=svg('a',{href:'https://gram.org/tx/'+r.tx,class:'marker','aria-label':t('burn')+' '+format(r.tokenAmount)+' CHERRY'});
    const cx=Math.max(12,Math.min(right,x(r.time)));
    g.append(svg('rect',{x:cx-11,y:191,width:25,height:25,rx:6,fill:'#ffedd9'}));
    const icon=svg('text',{x:cx-7,y:209,style:'font-size:15px'});icon.textContent='🔥';g.append(icon);
    // Burn markers now link straight to the chain explorer without a readout.
    box.append(g);
  }
- const axisTime=seconds=>new Date(seconds*1000).toLocaleString(lang,period===0?{hour:'2-digit',minute:'2-digit'}:period===1?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'2-digit'});
+ const axisTime=seconds=>Number.isFinite(seconds)?new Date(seconds*1000).toLocaleString(lang,period===0?{hour:'2-digit',minute:'2-digit'}:period===1?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'2-digit'}):'—';
  for(const [pos,time,anchor] of [[left,start,'start'],[width-3,end,'end']]){
    const label=svg('text',{x:pos,y:234,'text-anchor':anchor});label.textContent=axisTime(time);box.append(label);
  }
@@ -708,10 +691,10 @@ function stats(){
  const sum=(items,key)=>items.reduce((v,r)=>v+Number(r[key]),0);
  const count=s=>new Set(s.map(r=>r.wallet)).size;
  const values=[
-   [t("buys"),buys.length,t("volumeUnit")+" · "+format(sum(buys,"ton"))+" GRAM",trades,"buy"],
-   [t("sells"),sells.length,t("volumeUnit")+" · "+format(sum(sells,"ton"))+" GRAM",trades,"sell"],
+   [t("buys"),buys.length,t("volumeUnit")+" · "+format(sum(buys,"ton"))+" TON",trades,"buy"],
+   [t("sells"),sells.length,t("volumeUnit")+" · "+format(sum(sells,"ton"))+" TON",trades,"sell"],
    ["👛 "+t("people"),count(buys)+" / "+count(sells),t("buyers")+" / "+t("sellersLabel"),trades,""],
-   [t("burnedTotal"),format(sum(within(burns),"ludoman")),t("events")+" · "+within(burns).length,burns,"burn"]];
+   [t("burnedTotal"),format(sum(within(burns),"project")),t("events")+" · "+within(burns).length,burns,"burn"]];
  $("stats").replaceChildren(...values.map(([label,value,detail,source,cls])=>{
    const complete=source&&source.since<=source.asOf-day, item=el("div",undefined,"stat");
    const heading=el("span",undefined,"statHeading "+cls);
@@ -725,12 +708,7 @@ function stats(){
 function row(first,sub,value,last){const a=el("div"),b=el("div"),d=el("div",undefined,"row");a.append(first,sub);b.append(value,last);d.append(a,b);return d}
 
 /* Shared badge definitions: the same keys drive labels, filters and future observatories. */
-const badgeFilterDefs=[
- ["og","OG"],["fragmentNumber","+888"],["digits","0000.ton"],
- ["author","author NFT"],["staking","JVault"],["vnuk","VNUK"],
- ["joystick","Joystick"],["phoenix","Phoenix"],["arni","ARNI"],
- ["napiwas","NAPIWAS"],["blueNft","🔵 NFT"],["burner","🔥 Burn"]
-];
+const badgeFilterDefs=[["og","OG"],["fragmentNumber","+888"],["digits","0000.ton"],["burner","🔥 Burn"]];
 const selectedBadgeFilters=new Set();
 function hasWalletBadge(wallet,key){
  if(key==="digits")return numericDomains(wallet).names.length>0;
@@ -761,7 +739,7 @@ function renderBadgeFilterList(){
    const item=el("label",undefined,"badgeFilterItem");
    const check=el("input");check.type="checkbox";check.checked=selectedBadgeFilters.has(key);
    check.onchange=()=>{if(check.checked)selectedBadgeFilters.add(key);else selectedBadgeFilters.delete(key);expanded=false;listOperations();};
-   item.append(check,el("span",label));list.append(item);
+   item.append(check);const icon=document.querySelector('#wallets .badgeLegend dt[data-project-badge="'+key+'"] img');if(icon)item.append(icon.cloneNode(true));item.append(el("span",label));list.append(item);
  }
  $("badgeFilterCount").textContent=selectedBadgeFilters.size?"("+selectedBadgeFilters.size+")":"";
 }
@@ -794,10 +772,10 @@ function list(){
    header.append(titleGroup,date);
    const amounts=el("div",undefined,"opAmounts");
    const token=el("div",undefined,"opAmount opToken");
-   token.append(el("strong",format(r.ludoman),"opAmountValue"),el("small","LUDOMAN","opAmountUnit"));
+   token.append(el("strong",format(r.tokenAmount),"opAmountValue"),el("small","CHERRY","opAmountUnit"));
    const gram=el("div",undefined,"opAmount opGram");
    const hasGram=r.ton!=null&&Number(r.ton)>0;
-   gram.append(el("strong",hasGram?format(r.ton):"—","opAmountValue"),el("small","GRAM","opAmountUnit"));
+   gram.append(el("strong",hasGram?format(r.ton):"—","opAmountValue"),el("small","TON","opAmountUnit"));
    amounts.append(token,gram);
    const footer=el("div",undefined,"opFooter");
    const wallet=el("div",undefined,"opWallet");
@@ -812,12 +790,14 @@ function list(){
    if(r.kind==="buy"||r.kind==="sell"){
      const watermark=el("div",undefined,"operationWatermark");
      watermark.setAttribute("aria-hidden","true");
-     for(let i=0;i<5;i++)watermark.append(brandMarkNode("ludoman"));
+     for(let i=0;i<5;i++)watermark.append(brandMarkNode("project"));
      item.prepend(watermark);
    }
    return item;
  }));
- if(!combined.length)$("feed").append(el("p",t(large?"noLargeTrades":$("feedDomains").checked||selectedBadgeFilters.size?"noneTagged":"none"),"empty"));
+ const needed=feedKind==="burn"?["burns","zeroBurns"]:feedKind==="all"?["trades","burns","zeroBurns"]:["trades"];
+ const feedUnavailable=needed.some(key=>!snapshot[key]||(snapshot.errors||[]).includes(key));
+ if(!combined.length)$("feed").append(el("p",feedUnavailable?t("no"):t(large?"noLargeTrades":$("feedDomains").checked||selectedBadgeFilters.size?"noneTagged":"none"),"empty"));
  const more=$("more");
  more.hidden=combined.length<=10;
  more.setAttribute("aria-expanded",String(expanded));
@@ -830,7 +810,7 @@ function rankedSellers(source){
  for(const row of source?.rows||[]){
    if(row.kind!=="sell"||row.time<=cut||row.time>source.asOf)continue;
    const group=groups.get(row.wallet)||{...row,units:0n,count:0};
-   group.units+=tokenUnits(row.ludoman);
+   group.units+=tokenUnits(row.tokenAmount);
    group.count++;
    groups.set(row.wallet,group);
  }
@@ -843,23 +823,25 @@ function serviceRole(wallet){
  const role=snapshot.identity?.byWallet?.[wallet]?.role;
  return typeof role==="string"&&role.trim()?role.trim():null;
 }
+let holdersExpanded=false;
 function ranks(){
  const lastActivity=lastTradeByWallet();
  const isHolder=ranking==="holders",isService=ranking==="services";
  const source=ranking==="sellers"?snapshot.trades:snapshot.holders;
  const views=["holders","sellers","services"];
- select("views",[t("holders"),t("sellers"),t("services")],views.indexOf(ranking),i=>{ranking=views[i];ranks()});
+ select("views",[t("holders"),t("sellers"),t("services")],views.indexOf(ranking),i=>{ranking=views[i];holdersExpanded=false;ranks()});
  $("sellerPeriods").replaceChildren();
  if(!isHolder&&!isService)select("sellerPeriods",t("dayLabels"),[1,7,30].indexOf(sellerDays),i=>{sellerDays=[1,7,30][i];ranks()});
  const data=(isHolder||isService?(source?.holders||[]).filter(r=>Boolean(serviceRole(r.wallet))===isService):
    rankedSellers(source).filter(r=>!serviceRole(r.wallet))).slice(0,20);
  // Historical ranks mixed services and people; do not display misleading movements.
  const previous=null;
- $("rank").replaceChildren(...data.map((r,i)=>{
+ const visibleRanks=isHolder&&!holdersExpanded?data.slice(0,10):data;
+ $("rank").replaceChildren(...visibleRanks.map((r,i)=>{
    const title=el("b");
    title.append(rankPosition(i,previous?.[r.wallet]),walletIdentity(r.wallet,r.name,(isHolder||isService)?lastActivity.get(r.wallet):"sell",{holder:isHolder||isService}));
    const entry=row(title,el("small",(isHolder||isService)?t("balance"):t("sold")),
-     el("b",format((isHolder||isService)?r.ludoman:Number(r.units)/1e9)+" LUDOMAN"),
+     el("b",format((isHolder||isService)?r.tokenAmount:Number(r.units)/1e9)+" CHERRY"),
      el("small",(isHolder||isService)?format(r.share,4)+"%":(lang==="ru"?"Сделок: ":"Trades: ")+countFormat(r.count)));
    entry.classList.add("rankingRow");
    if(i<10&&isHolder){
@@ -871,12 +853,17 @@ function ranks(){
    }
    return entry;
  }));
- if(!data.length)$("rank").append(el("p",source?t("none"):t("no"),"empty"));
+ const more=$("holdersMore");
+ more.hidden=!isHolder||data.length<=10;
+ more.setAttribute("aria-expanded",String(holdersExpanded));
+ more.textContent=holdersExpanded?(lang==="ru"?"⌃ Свернуть до 10":"⌃ Show top 10"):(lang==="ru"?"⌄ Показать топ 20":"⌄ Show top 20");
+ more.onclick=()=>{holdersExpanded=!holdersExpanded;ranks()};
+ if(!data.length)$("rank").append(el("p",(source&&!(snapshot.errors||[]).includes(isHolder||isService?"holders":"trades"))?t("none"):t("no"),"empty"));
 }
 
-/* Self-contained brand marks: real Ludoman art and inline vector / letter marks.
+/* Self-contained brand marks: real Hot Cherry art and inline vector / letter marks.
    No third-party fonts, icon CDNs, scripts or external UI dependencies. */
-const brandLabels={ludoman:"L",ton:"◆",gram:"G",kito:"K",usdt:"₮",usda:"U",rton:"R",
+const brandLabels={project:"C",ton:"◆",gram:"G",usdt:"₮",
   telegram:"",x:"",github:"GH",ston:"S",dedust:"D",tonco:"C",gecko:"G",
   gramorg:"◎",tonviewer:"TV",dexscreener:"DX",tonraffles:"TR",
   jvault:"JV",getgems:"GG",fragment:"F",web:"W",explorer:"↗"};
@@ -941,13 +928,13 @@ function markFromLink(anchor){
  if(host.includes("jvault"))return"jvault";
  if(host.includes("getgems"))return"getgems";
  if(host.includes("fragment.com"))return"fragment";
- if(host.includes("ludoman"))return"ludoman";
+ if(host==="hotcherry.xyz")return"project";
  return null;
 }
 function decorateBrandLinks(){
  const headerIcon=document.querySelector(".brand .brandMark");
- if(headerIcon&&!headerIcon.querySelector(".brandTile"))applyApprovedBrand(headerIcon,"ludoman");
- // +888 and author NFT stay legible; their service artwork appears in the badge guide.
+ if(headerIcon&&!headerIcon.querySelector(".brandTile"))applyApprovedBrand(headerIcon,"project");
+ // Common badge art and status are kept independent of project NFT collections.
  for(const item of document.querySelectorAll("[data-brand]")){
    if(!item.querySelector(".brandGlyph"))item.prepend(brandMarkNode(item.dataset.brand));
  }
@@ -966,7 +953,7 @@ function decorateBrandLinks(){
    badge.setAttribute("aria-hidden","true");
    item.prepend(badge);
  }
- const legendBrands={"+888":"fragment","author NFT":"getgems","JVault":"jvault"};
+ const legendBrands={"+888":"fragment"};
  for(const label of document.querySelectorAll("#wallets .badgeLegend dt")){
   const kind=legendBrands[label.textContent.trim()];
   if(kind&&!label.querySelector(".brandGlyph"))label.prepend(brandMarkNode(kind),document.createTextNode(" "));
@@ -974,7 +961,7 @@ function decorateBrandLinks(){
  const selector=".introLinks a,.resourceList a,#pools .poolActions a,#pools .poolSources a,.supplyGrid a";
  for(const anchor of document.querySelectorAll(selector)){
    if(anchor.querySelector(".brandGlyph"))continue;
-   const brand=markFromLink(anchor);
+   const brand=anchor.dataset.brand||markFromLink(anchor);
    if(!brand)continue;
    anchor.classList.add("brandedLink");
    anchor.prepend(brandMarkNode(brand));
@@ -1010,11 +997,11 @@ function decorateBrandLinks(){
    const name=card.querySelector("h3");
    if(name&&!name.querySelector(".brandGlyph")){
      const label=name.textContent;
-     const match=label.match(/^(LUDOMAN)\s*\/\s*(.+)$/i);
+     const match=label.match(/^(CHERRY)\s*\/\s*(.+)$/i);
      if(match){
        const quote=match[2].replace(/\s*\(TON\)\s*$/i,"").trim().toLowerCase();
-       const tokenKind=brandLabels[quote]!==undefined?quote:(quote==="ton"?"ton":null);
-       name.replaceChildren(brandMarkNode("ludoman"),document.createTextNode(" LUDOMAN / "));
+       const raw=rawLookupAddress(card.dataset.quoteAddress);const native=rawLookupAddress("EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c");const tether=rawLookupAddress("EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs");const tokenKind=raw===native?"ton":raw===tether?"usdt":null;
+       name.replaceChildren(brandMarkNode("project"),document.createTextNode(" CHERRY / "));
        if(tokenKind)name.append(brandMarkNode(tokenKind),document.createTextNode(" "+match[2]));
        else name.append(document.createTextNode(match[2]));
      }
@@ -1031,7 +1018,7 @@ function renderPools(){
   };
   const english={pool:"Pool", analytics:"Analytics", contract:"Contract", liquidity:"Liquidity", checked:"Checked via GeckoTerminal"};
   const words=lang==="ru"?labels:english;
-  $("poolChecked").textContent=section?.asOf?words.checked+" · "+stamp(section.asOf):"";
+  $("poolChecked").textContent="";
   const indexed=new Map((section?.rows||[]).map(pool=>[rawLookupAddress(pool.address),pool]));
   for(const card of document.querySelectorAll("#pools .knownPools .poolCard")){
     card.querySelector(".poolLiquidity")?.remove();
@@ -1050,8 +1037,8 @@ function renderPools(){
   for(const pool of indexed.values()){
     const address=rawLookupAddress(pool.address);
     if(!address)continue;
-    const card=el("article",undefined,"poolCard");
-    card.append(el("h3","LUDOMAN / "+pool.symbol),el("p",pool.dex));
+    const card=el("article",undefined,"poolCard");card.dataset.quoteAddress=pool.token;
+    card.append(el("h3","CHERRY / "+pool.symbol),el("p",pool.dex));
     const actions=el("div",undefined,"poolActions");
     const dex=/dedust/i.test(pool.dex)?"dedust":/ston/i.test(pool.dex)?"ston":null;
     if(dex)actions.append(link("https://"+(dex==="dedust"?"dedust.io":"app.ston.fi")+"/pools/"+encodeURIComponent(pool.address),words.pool));
@@ -1076,18 +1063,18 @@ function renderSupply(){
   for(const [amount,totalId,usdId] of [
     [frozen,"frozenTotal","frozenUsd"],[principal,"stakingTotal","stakingUsd"]]){
     const units=Number(amount);
-    $(totalId).textContent=amount==null?"—":format(units)+" LUDOMAN";
+    $(totalId).textContent=amount==null?"—":format(units)+" CHERRY";
     const usd=price!=null&&Number.isFinite(units)&&units>=0?units*price:null;
     $(usdId).textContent=usd===null?"—":"≈ $"+format(usd)+" USD";
     $(usdId).title=t("supplyUsdHint");
   }
 }
-function render(){document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t(n.dataset.t));for(const l of ["ru","en"]){$(l).classList.toggle("on",l===lang);$(l).setAttribute("aria-pressed",l===lang);$(l).onclick=()=>{lang=l;try{localStorage.setItem("ludoman-lang",l)}catch{}render()}}
+function render(){document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t(n.dataset.t));for(const l of ["ru","en"]){$(l).classList.toggle("on",l===lang);$(l).setAttribute("aria-pressed",l===lang);$(l).onclick=()=>{lang=l;try{localStorage.setItem("observatory-cherry-4a45235191e3-lang",l)}catch{}render()}}
  $("currency").setAttribute("aria-label",lang==="ru"?"Валюта капитализации":"Market cap currency");
  $("periods").setAttribute("aria-label",lang==="ru"?"Период графика":"Chart period");
- select("currency",["GRAM","USD"],currency==="USD"?1:0,i=>{
-   currency=i?"USD":"GRAM";
-   try{localStorage.setItem("ludoman-currency",currency)}catch{}
+ select("currency",["TON","USD"],currency==="USD"?1:0,i=>{
+   currency=i?"USD":"TON";
+   try{localStorage.setItem("observatory-cherry-4a45235191e3-currency",currency)}catch{}
    render();
  });
  select("periods",t("periodNames"),period,i=>{period=i;render()});$("badgeFilterSearch").placeholder=t("filterSearchPlaceholder");$("copy").textContent=t("copy");$("contract").href="https://gram.org/jetton/"+MASTER;$("contractAddress").textContent=MASTER;updateBurnTotals();chart();stats();list();ranks();renderLookup();renderSupply();renderPools();decorateBrandLinks();renderSyncStatus()}
@@ -1110,21 +1097,27 @@ $("clearBadgeFilters").onclick=()=>{
 window.addEventListener("resize",chart);render();
 function renderSyncStatus(){
  const ru=lang==='ru', now=Date.now()/1000;
- const times=['trades','burns','holders'].map(k=>snapshot[k]?.asOf||0);
- const asOf=Math.min(...times), minutes=Math.max(0,Math.floor((now-asOf)/60));
+ const required=['trades','holders'];const times=required.map(k=>snapshot[k]?.asOf).filter(n=>Number.isFinite(n)&&n>0);const missingSections=required.some(k=>!snapshot[k]?.asOf);
+ const asOf=times.length?Math.min(...times):0, minutes=asOf?Math.max(0,Math.floor((now-asOf)/60)):0;
  let age=minutes<1?(ru?'только что':'just now'):minutes<60?(ru?`${minutes} мин. назад`:`${minutes} min ago`):(ru?`${Math.floor(minutes/60)} ч ${minutes%60} мин. назад`:`${Math.floor(minutes/60)}h ${minutes%60}m ago`);
  const fresh=asOf?(ru?'Данные обновлены '+age:'Data updated '+age):(ru?'Нет полного снимка данных':'Complete snapshot unavailable');
- const loading=syncState.phase==='loading', failed=syncState.phase==='error';
- $('syncStatus').textContent=loading?(ru?'Проверяем обновления…':'Checking for updates…'):failed?(ru?'Не удалось загрузить свежие данные':'Could not load fresh data'):fresh;
- const warning=!asOf || minutes>=150 || (snapshot.errors||[]).length>0;
+ const loading=syncState.phase==='loading', failed=syncState.phase==='error', unconfigured=syncState.phase==='unconfigured';
+ $('syncStatus').textContent=unconfigured?(ru?'Автообновление не подключено':'Auto-refresh is not configured'):loading?(ru?'Проверяем обновления…':'Checking for updates…'):failed?(ru?'Не удалось загрузить свежие данные':'Could not load fresh data'):fresh;
+ const warning=!asOf || missingSections || minutes>=60 || (snapshot.errors||[]).length>0;
  $('syncStatus').className=failed||warning?'syncWarning':'';
- let detail=loading||failed?fresh:warning?(ru?'Часть данных устарела. Ожидаем новый снимок.':'Some data is old. Waiting for a new snapshot.'):(ru?'Автопроверка каждые 5 минут':'Checks every 5 minutes');
+ let detail=unconfigured?(ru?'Показан снимок, встроенный в страницу. Репозиторий обновлений не указан.':'Showing the snapshot embedded in this page. No update repository is configured.'):loading||failed?fresh:minutes>=60?(ru?'Данные обновляются с задержкой.':'Data refresh is delayed.'):(missingSections||(snapshot.errors||[]).length>0)?(ru?'Некоторые разделы пока не проиндексированы.':'Some sections have not been indexed yet.'):(ru?'Автопроверка каждые 5 минут':'Checks every 5 minutes');
  if(failed) detail+=' · '+(ru?'Показана сохранённая копия. Повторим проверку автоматически.':'Showing the saved copy. We will retry automatically.');
  if(syncState.checkedAt&&!loading&&!failed) detail+=' · '+(ru?'Проверено в ':'Checked at ')+new Date(syncState.checkedAt).toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'});
+ const labels=ru?{holders:"Холдеры",trades:"Операции / график",burns:"Сжигания",pools:"Пулы",domains:"Домены"}:{holders:"Holders",trades:"Trades / chart",burns:"Burns",pools:"Pools",domains:"Domains"};
+ $('sectionStatusTitle').textContent=ru?'Актуальность разделов':'Section freshness';
+ $('sectionStatusRows').replaceChildren(...Object.entries(labels).map(([key,label])=>{
+   const part=snapshot[key],unavailable=(snapshot.errors||[]).includes(key);
+   return el('p',label+': '+(part?.asOf?stamp(part.asOf):(ru?'нет данных':'unavailable'))+(unavailable?(ru?' (ошибка обновления)':' (refresh failed)'):''));
+ }));
  $('syncDetail').textContent=detail;
  $('syncStatus').title=asOf?stamp(asOf):'';
- $('refreshData').textContent=loading?(ru?'Загрузка…':'Loading…'):(ru?'Обновить':'Refresh');
- $('refreshData').disabled=loading;
+ $('refreshData').textContent=unconfigured?(ru?'Обновление недоступно':'Refresh unavailable'):loading?(ru?'Загрузка…':'Loading…'):(ru?'Обновить':'Refresh');
+ $('refreshData').disabled=loading||unconfigured;
 }
 const refresh=createSnapshotLoader({
  getSnapshot:()=>snapshot,

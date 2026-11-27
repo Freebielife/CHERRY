@@ -1,9 +1,9 @@
-# TON Observatory Template — canonical shared source
+# Hot Cherry Observatory — project repository
 
-This repository is the canonical basis for future observatories. Do not read or
-clone Freebielife/Ludoman to generate a new site. Use only this repository's local
-reference/ files, scripts, shared registry and tests. Ludoman is an independent
-project and may be changed without migrating its customizations here.
+This repository hosts the independent CHERRY observatory. The canonical shared
+source is Freebielife/TON-Observatory-Template. Use its approved reference and
+generator for foundation changes. Do not copy another live token's data or
+customizations. Preserve CHERRY's own configuration and snapshot.
 
 Before creating a site:
 - Read docs/BRANDING_STANDARD.md and docs/PROJECT_WORKFLOW.md.

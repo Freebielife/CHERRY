@@ -1,4 +1,4 @@
-"""LUDOMAN holder snapshot and confirmed burns from the jetton master's transactions."""
+"""CHERRY holder snapshot and confirmed burns from the jetton master's transactions."""
 import json
 import re
 import time
@@ -8,18 +8,19 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 API = "https://tonapi.io/v2"
-MASTER = "EQDbKihXMZuNfl7m7VcNrHIyYYYgCFPhccIqNN_ocNn-PBCb"
-MASTER_RAW = "0:db2a2857319b8d7e5ee6ed570dac72326186200853e171c22a34dfe870d9fe3c"
+MASTER = 'EQBKRSNRkeP1-2jcg5T_f__0s5Hj-vrbfNLMQy8dnZs7xd_p'
+MASTER_RAW = '0:4a45235191e3f5fb68dc8394ff7ffff4b391e3fafadb7cd2cc432f1d9d9b3bc5'
 RAW_ADDRESS = re.compile(r"-?[0-9]+:[0-9a-f]{64}")
-DOMAIN = re.compile(r"(?!(?:[a-z0-9-]+\.)*socool\.ton$)(?:[a-z0-9-]+\.)+ton")
+DOMAIN = re.compile(r"(?:[a-z0-9-]+\.)+ton")
 BURN_NOTIFICATION = "0x7bdd97de"
+DECIMALS = 9
 HOLDER_LIMIT = 100
 
 
 def fetch(path, attempts=3, *, api=API):
     for attempt in range(attempts):
         try:
-            request = Request(api + path, headers={"Accept": "application/json", "User-Agent": "LUDOMAN-data/1.0"})
+            request = Request(api + path, headers={"Accept": "application/json", "User-Agent": "CHERRY-data/1.0"})
             with urlopen(request, timeout=20) as response:
                 return json.load(response)
         except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
@@ -39,10 +40,15 @@ def raw_address(value):
 
 def token_amount(units):
     if not re.fullmatch(r"[0-9]+", str(units)):
-        raise ValueError("Invalid LUDOMAN base units")
+        raise ValueError("Invalid base-unit quantity")
+    whole, fraction = divmod(int(units), 10 ** DECIMALS)
+    return str(whole) if DECIMALS == 0 else (f"{whole}.{fraction:0{DECIMALS}d}").rstrip("0").rstrip(".")
+
+def native_amount(units):
+    if not re.fullmatch(r"[0-9]+", str(units)):
+        raise ValueError("Invalid native TON quantity")
     whole, fraction = divmod(int(units), 10**9)
     return (f"{whole}.{fraction:09d}").rstrip("0").rstrip(".")
-
 
 def resolved_domain(owner, *, strict=False):
     name = (owner.get("name") or "").lower()
@@ -61,13 +67,13 @@ def resolved_domain(owner, *, strict=False):
 def holders():
     info = fetch("/jettons/" + MASTER)
     metadata = info["metadata"]
-    if raw_address(metadata["address"]) != MASTER_RAW or int(metadata["decimals"]) != 9:
-        raise ValueError("Unexpected LUDOMAN metadata")
+    if raw_address(metadata["address"]) != MASTER_RAW or int(metadata["decimals"]) != DECIMALS:
+        raise ValueError("Unexpected CHERRY metadata")
     supply = int(info["total_supply"])
     page = fetch(f"/jettons/{MASTER}/holders?limit={HOLDER_LIMIT}")
     count = page["total"]
     if supply <= 0 or count < len(page["addresses"]) or not page["addresses"]:
-        raise ValueError("Inconsistent LUDOMAN holder snapshot")
+        raise ValueError("Inconsistent CHERRY holder snapshot")
     rows = []
     seen = set()
     for item in page["addresses"]:
@@ -77,9 +83,9 @@ def holders():
         if address in seen or not 0 <= units <= supply:
             raise ValueError("Unexpected holder balance or duplicate owner")
         seen.add(address)
-        rows.append({"wallet": address, "name": resolved_domain(owner), "ludoman": token_amount(units),
+        rows.append({"wallet": address, "name": resolved_domain(owner), "tokenAmount": token_amount(units),
                      "share": float(Decimal(units) * 100 / supply)})
-    rows.sort(key=lambda row: Decimal(row["ludoman"]), reverse=True)
+    rows.sort(key=lambda row: Decimal(row["tokenAmount"]), reverse=True)
     return {"totalSupply": token_amount(supply), "holderCount": count, "holders": rows}
 
 
@@ -101,13 +107,13 @@ def confirmed_burn(tx):
     if amount == "0":
         return None
     return {"kind": "burn", "time": int(tx["utime"]), "tx": tx_hash, "wallet": raw_address(body["sender"]),
-            "name": None, "ludoman": amount}
+            "name": None, "tokenAmount": amount}
 
 
 def burns(previous_rows, since_timestamp):
     """Scan descending to the requested inclusive lower bound, preserving older rows.
 
-    A successful, non-bounced burn notification accepted by LUDOMAN's own master
+    A successful, non-bounced burn notification accepted by CHERRY's own master
     confirms the burn. Sender-side burn requests alone are insufficient.
     Network or decoding failures abort the refresh. No partial scan claims coverage.
     """

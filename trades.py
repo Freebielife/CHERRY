@@ -1,16 +1,12 @@
-"""Successful direct GRAM/LUDOMAN swaps from tracked pool events."""
+"""Successful direct TON/CHERRY swaps from tracked pool events."""
 import re
 import time
 from urllib.parse import urlencode
 
-from assets import MASTER_RAW, fetch, raw_address, token_amount
+from assets import MASTER_RAW, fetch, raw_address, token_amount, native_amount
 
-PRIMARY = "EQDUK1q0zadi3cWKYZrqtIIavMazqgYKIFYRDBBhlIPTxQAV"
-POOLS = {
-    PRIMARY: ("stonfi", "STON.fi"),
-    "EQAVfl9Mvs1XL1umqTGi98ZliQaUnv9bi17UBI15gQbO78JD": ("dedust", "DeDust"),
-    "EQDIJ0ZY3yMhKdWoTLVVtSPBJmvAURRJ1n40-8Cj8ybDiRf8": ("dedust", "DeDust"),
-}
+PRIMARY = 'EQB-2nOKHN3EHTd82iASHdSbW3QIrjGGPdPYgCtX0okWsd_2'
+POOLS = {'EQB-2nOKHN3EHTd82iASHdSbW3QIrjGGPdPYgCtX0okWsd_2': ('stonfi', 'STON.fi'), 'EQCAJM6PG1M1bmUM-_Ab96YE2_fohUZSK3UkBdOIFID2sEMe': ('stonfi', 'STON.fi')}
 TX_HASH = re.compile(r"[a-f0-9]{64}")
 
 
@@ -36,11 +32,11 @@ def swap_rows(event, pool):
         tx = action["base_transactions"][0]
         if not TX_HASH.fullmatch(tx):
             raise ValueError("Invalid swap transaction hash")
-        jetton, gram = token_amount(jetton), token_amount(gram)
+        jetton, gram = token_amount(jetton), native_amount(gram)
         if jetton != "0" and gram != "0":
             yield {"kind": kind, "time": int(event["timestamp"]), "tx": tx,
                    "lt": str(event["lt"]), "wallet": raw_address(swap["user_wallet"]["address"]),
-                   "ludoman": jetton, "ton": gram, "dex": label, "pool": pool}
+                   "tokenAmount": jetton, "ton": gram, "dex": label, "pool": pool}
 
 
 def collect_pool(pool, start, end, max_pages):
@@ -89,5 +85,5 @@ def rates():
     # CoinGecko returns daily closes at UTC boundaries and a final intraday quote.
     prices = [[int(ms) // 1000, float(usd)] for ms, usd in data["prices"]]
     if len(prices) < 2 or any(not 0 < price < 1000 for _, price in prices):
-        raise ValueError("Invalid GRAM/USD history")
+        raise ValueError("Invalid TON/USD history")
     return sorted(prices)

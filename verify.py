@@ -19,7 +19,7 @@ for key, kinds in (("trades", {"buy", "sell"}), ("burns", {"burn"})):
     assert 0 < section["since"] <= section["asOf"]
     seen = set()
     for row in section["rows"]:
-        assert row["kind"] in kinds and Decimal(row["ludoman"]) > 0
+        assert row["kind"] in kinds and Decimal(row["tokenAmount"]) > 0
         assert re.fullmatch(r"[a-f0-9]{64}", row["tx"]) and row["tx"] not in seen
         assert re.fullmatch(r"-?\d+:[a-f0-9]{64}", row["wallet"])
         if key == "trades":
@@ -30,7 +30,7 @@ if "holders" in snapshot:
     holders = snapshot["holders"]
     assert 0 < len(holders["holders"]) <= holders["holderCount"]
     for holder in holders["holders"]:
-        expected = Decimal(holder["ludoman"]) * 100 / Decimal(holders["totalSupply"])
+        expected = Decimal(holder["tokenAmount"]) * 100 / Decimal(holders["totalSupply"])
         assert abs(Decimal(str(holder["share"])) - expected) < Decimal("0.00000001")
 if "rates" in snapshot:
     rates = snapshot["rates"]["rows"]
@@ -40,5 +40,5 @@ if "rates" in snapshot:
 page = (root / "index.html").read_text()
 payload = re.search(r'<script id="snapshot" type="application/json">(.*?)</script>', page, re.S)
 assert payload and json.loads(payload[1]) == snapshot
-assert not any(token in page for token in ("/*APP*/", "/*STYLE*/", "/*LOADER*/", "/*MARKET_CAP*/", "__LUDOMAN_ART__"))
+assert not any(token in page for token in ("/*APP*/", "/*STYLE*/", "/*LOADER*/", "/*MARKET_CAP*/", "__PROJECT_ART__"))
 print("Snapshot and standalone page validated.")

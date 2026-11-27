@@ -32,7 +32,7 @@ def collect(now, master=MASTER):
             rows[raw_friendly(address)] = {
                 "address": address,
                 "token": tokens[other],
-                "symbol": "GRAM (TON)" if tokens[other] == NATIVE else included[bases[other]]["symbol"],
+                "symbol": "TON" if tokens[other] == NATIVE else included[bases[other]]["symbol"],
                 "dex": included.get(dex, {}).get("name", dex),
                 "liquidityUsd": reserve,
             }

@@ -1,6 +1,6 @@
-/* Estimated valuation in GRAM or USD, with no external chart library. */
+/* Estimated valuation in TON or USD, with no external chart library. */
 (function(root){
-  function marketCapSeries(snapshot, duration, buckets=60, currency="GRAM"){
+  function marketCapSeries(snapshot, duration, buckets=60, currency="TON"){
     const supply=Number(snapshot.holders?.totalSupply), end=Number(snapshot.trades?.asOf), start=end-duration;
     const validSupply=Number.isFinite(supply)&&supply>0;
     const rates=snapshot.rates?.rows||[];
@@ -15,12 +15,12 @@
       return rate&&time-rate[0]<=2*86400?rate[1]:null;
     }
     const rows=(snapshot.trades?.rows||[]).filter(r=>
-      (!r.dex||r.dex==="STON.fi")&&Number.isFinite(r.time)&&r.time<=end&&
-      Number.isFinite(Number(r.ludoman))&&Number(r.ludoman)>0&&Number.isFinite(Number(r.ton))&&Number(r.ton)>0)
+      r.pool==="EQB-2nOKHN3EHTd82iASHdSbW3QIrjGGPdPYgCtX0okWsd_2"&&Number.isFinite(r.time)&&r.time<=end&&
+      Number.isFinite(Number(r.tokenAmount))&&Number(r.tokenAmount)>0&&Number.isFinite(Number(r.ton))&&Number(r.ton)>0)
       .slice().sort((a,b)=>a.time-b.time||(a.lt||"").localeCompare(b.lt||"",undefined,{numeric:true})||a.tx.localeCompare(b.tx));
     function value(row,time=row.time){
       const rate=currency==="USD"?usdAt(time):1;
-      return rate===null?null:Number(row.ton)/Number(row.ludoman)*supply*rate;
+      return rate===null?null:Number(row.ton)/Number(row.tokenAmount)*supply*rate;
     }
     const latest=rows.at(-1);
     const result={supply,end,start,latest,latestCap:validSupply&&latest?value(latest,end):null,points:[],change:null,partial:true,tradeCount:0};
