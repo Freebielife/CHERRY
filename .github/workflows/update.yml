@@ -40,5 +40,7 @@ jobs:
           python3 verify.py
           python3 scripts/publish_snapshot.py
       - name: Report partial collection
-        if: steps.collect.outcome == 'failure'
-        run: exit 1
+        if: always() && steps.collect.outcome != 'skipped'
+        run: |
+          if [ "${{ steps.collect.outcome }}" = "failure" ]; then exit 1; fi
+          python3 -c 'import json,sys; s=json.load(open("data/snapshot.json")); print("Incomplete sources:",s.get("errors",[])); sys.exit(bool(s.get("errors")))'
