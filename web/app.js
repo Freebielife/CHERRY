@@ -858,6 +858,8 @@ function ranks(){
    }
    return entry;
  }));
+ if(!isHolder&&!isService&&snapshot.offlinePreview&&!snapshot.compactView&&source?.since>source.asOf-sellerDays*day)
+   $("rank").prepend(el("p",t("partial")+" · "+t("since")+" "+stamp(source.since),"empty"));
  const more=$("holdersMore");
  more.hidden=!isHolder||data.length<=10;
  more.setAttribute("aria-expanded",String(holdersExpanded));
@@ -1113,6 +1115,7 @@ function renderSyncStatus(){
  let detail=unconfigured?(ru?'Показан снимок, встроенный в страницу. Репозиторий обновлений не указан.':'Showing the snapshot embedded in this page. No update repository is configured.'):loading||failed?fresh:minutes>=60?(ru?'Данные обновляются с задержкой.':'Data refresh is delayed.'):(missingSections||(snapshot.errors||[]).length>0)?(ru?'Некоторые разделы пока не проиндексированы.':'Some sections have not been indexed yet.'):(ru?'Автопроверка каждые 5 минут':'Checks every 5 minutes');
  if(failed) detail+=' · '+(ru?'Показана сохранённая копия. Повторим проверку автоматически.':'Showing the saved copy. We will retry automatically.');
  if(syncState.checkedAt&&!loading&&!failed) detail+=' · '+(ru?'Проверено в ':'Checked at ')+new Date(syncState.checkedAt).toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'});
+ if(snapshot.offlinePreview) detail+=' · '+(ru?'Автономная копия: история и метки ограничены до загрузки полной версии.':'Offline copy: history and wallet labels are limited until the full snapshot loads.');
  $('syncDetail').textContent=detail;
  $('syncStatus').title=asOf?stamp(asOf):'';
  $('refreshData').textContent=unconfigured?(ru?'Обновление недоступно':'Refresh unavailable'):loading?(ru?'Загрузка…':'Loading…'):(ru?'Обновить':'Refresh');
