@@ -13,7 +13,7 @@ ROLES = {"dedust_vault":"DeDust Vault","stonfi_router_v2":"STON.fi Router V2",
          "stonfi_pool_v2":"STON.fi Pool V2","stonfi_pool_v1":"STON.fi Pool V1"}
 RECOVERABLE = (OSError, ValueError, KeyError, RuntimeError)
 
-KNOWN_SERVICES = {}
+KNOWN_SERVICES = {'0:f8b8635d0786b77f9da660e65fd31d670a675dd4302facba692f46b571eb5360': 'Binance', '0:cf7ea235ed6f6517edce98026ef7618e9f6d81a1331d4e65ba718e2cd15f80ad': 'Bybit'}
 def role(wallet, account, registry=None):
     if wallet in KNOWN_SERVICES:
         return KNOWN_SERVICES[wallet]
