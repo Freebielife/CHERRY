@@ -57,6 +57,7 @@ jobs:
           readme=out/'README.md'
           readme.write_text(readme.read_text().replace('The initial snapshot is EMPTY: no market data is claimed.','Existing CHERRY history retained during v2 migration.'))
           PY
+          mkdir -p "$RUNNER_TEMP/cherry-v2/docs"
           cp .factory/docs/TON-observatories-changes.md "$RUNNER_TEMP/cherry-v2/docs/"
           cp .factory/docs/FOUNDATION_V2.md "$RUNNER_TEMP/cherry-v2/docs/"
           cd "$RUNNER_TEMP/cherry-v2"
